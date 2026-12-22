@@ -12,6 +12,14 @@ The distribution is **version 1.5.14** (formal release, no `-SNAPSHOT`) under Ma
 | `org.bytedeco:mlx:1.5.14` | Java glue layer (`MLX`, `MlxArray`, `MlxHandle`, `QwenMlx`, JavaCPP generated `org.bytedeco.mlx.*`, preset, and `mlx.h` C ABI header) |
 | `org.bytedeco:mlx-native:1.5.14:linux-x86_64` | CUDA-enabled `libmlx.so`, `libmlx_javacpp.so`, `libjnimlx.so`, `libopenblas.so`, `libcublas.so.12`, `libcublasLt.so.12`, `libcudnn.so.9`, `libgfortran.so.5`, `libquadmath.so.0`, `libgcc_s.so.1` under `org/bytedeco/mlx/linux-x86_64/` |
 
+> **Note on large binaries:** `libmlx.so` (244 MB), `libcublasLt.so.12` (442 MB), and
+> `libcublas.so.12` (105 MB) exceed GitHub's 100 MB per-file limit, so the `.so`
+> files are **not committed to Git**. Build or stage them locally before
+> `mvn clean install`; see [scripts/fetch_native.sh](scripts/fetch_native.sh) and
+> [docs/BUILD.md](docs/BUILD.md). The Maven build validates their presence and
+> produces the full native classifier JAR locally. CUDA 12.x / cuDNN 9.x can
+> come directly from your system CUDA installation instead of being bundled.
+
 ## Repository layout
 
 The layout is kept identical to the pre-translation workspace (`javacpp-mini-torch/mlx`):
@@ -27,9 +35,10 @@ The layout is kept identical to the pre-translation workspace (`javacpp-mini-tor
 │   ├── main/java/org/bytedeco/mlx/ # MLX, MlxArray, MlxHandle, QwenMlx, presets/mlx
 │   ├── main/resources/org/bytedeco/mlx/include/mlx.h
 │   └── test/java/org/bytedeco/mlx/ # self-contained JUnit tests
-├── native/linux-x86_64/            # committed CUDA GPU/CPU native binaries
-├── java/native/linux-x86_64/       # staged JNI/shim libraries for JavaCPP linking
+├── native/linux-x86_64/            # staged CUDA GPU/CPU native binaries (gitignored, >100 MB)
+├── java/native/linux-x86_64/       # staged JNI/shim libraries for JavaCPP linking (gitignored)
 ├── scripts/build_native.sh         # native shim + runtime dependency staging script
+├── scripts/fetch_native.sh         # stage locally built MLX + system CUDA libraries
 ├── tools/                          # reserved for translation tooling
 ├── docs/                           # build, API coverage, and stress documentation
 └── examples/                       # GPU stress runners and model config/tokenizer samples

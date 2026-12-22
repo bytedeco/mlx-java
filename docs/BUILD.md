@@ -28,7 +28,14 @@ To rebuild/refresh native binaries from an MLX build tree:
 scripts/build_native.sh <MLX_HOME> <LINKDIR> linux-x86_64
 ```
 
-The script copies `libmlx.so`, `libmlx_javacpp.so`, `libjnimlx.so`, `libopenblas.so`, and CUDA/cuDNN runtime dependencies into `<LINKDIR>` (normally `native/linux-x86_64`). The committed binaries in `native/linux-x86_64/` are CUDA 12.x / cuDNN 9.x enabled.
+The script copies `libmlx.so`, `libmlx_javacpp.so`, `libjnimlx.so`, `libopenblas.so`, and CUDA/cuDNN runtime dependencies into `<LINKDIR>` (normally `native/linux-x86_64`). The working directory's `native/linux-x86_64/` and `java/native/linux-x86_64/` directories are gitignored because `libmlx.so` (244 MB), `libcublasLt.so.12` (442 MB), and `libcublas.so.12` (105 MB) exceed GitHub's 100 MB per-file limit. After cloning, run:
+
+```sh
+MLX_SO=/path/to/libmlx.so scripts/fetch_native.sh
+mvn clean install
+```
+
+`scripts/fetch_native.sh` stages `libmlx.so` and copies CUDA 12.x / cuDNN 9.x / OpenBLAS runtime libraries from the local system (`CUDA_LIB`, `CUDNN_LIB`, `OPENBLAS_LIB`) into `native/linux-x86_64/`. Alternatively, `scripts/build_native.sh <MLX_HOME> <LINKDIR> linux-x86_64` compiles `libmlx_javacpp.so` from `src/main/cpp/mlx_shim.cpp` and stages all dependencies.
 
 ## Running JUnit tests
 
