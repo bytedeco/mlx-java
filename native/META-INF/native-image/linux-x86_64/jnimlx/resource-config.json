@@ -1,0 +1,9 @@
+{
+  "resources": [
+    {"pattern": "META-INF/.*"},
+    {"pattern": "org/bytedeco/javacpp/properties/.*"},
+    {"pattern": ".*/libjnimlx.so"},
+    {"pattern": ".*/libmlx.so"},
+    {"pattern": ".*/libmlx_javacpp.so"}
+  ]
+}

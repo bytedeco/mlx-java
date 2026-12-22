@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.bytedeco</groupId>
+  <artifactId>mlx-parent</artifactId>
+  <version>1.5.14</version>
+  <packaging>pom</packaging>
+
+  <name>JavaCPP Presets for MLX (parent)</name>
+  <description>JavaCPP glue layer and bundled GPU/CPU native binaries for MLX core.</description>
+  <url>https://github.com/mullerhai/mlx-javacpp</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <scm>
+    <url>https://github.com/mullerhai/mlx-javacpp</url>
+    <connection>scm:git:https://github.com/mullerhai/mlx-javacpp.git</connection>
+  </scm>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
+    <javacpp.version>1.5.14</javacpp.version>
+    <mlx.upstream.version>0.33.0</mlx.upstream.version>
+    <mlx.upstream.commit>4c6d207f4632606d12113efbb8cc4496fcf1b1c6</mlx.upstream.commit>
+    <mlx.native.classifier>linux-x86_64</mlx.native.classifier>
+    <mlx.test.model.path>${project.basedir}/examples/qwen3.5-model.safetensors</mlx.test.model.path>
+  </properties>
+
+  <modules>
+    <module>java</module>
+    <module>native</module>
+  </modules>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.4.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.3</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
